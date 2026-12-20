@@ -1,6 +1,6 @@
 # k-codec-pickle
 
-K0276 · 受限数据子集 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0276 · 受限数据子集 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 受限安全 Python Pickle 协议 2..5 数据虚拟机，仅允许 PROTO/NONE/NEWTRUE/NEWFALSE/BININT1/SHORT_BINUNICODE/STOP，严格拒绝 GLOBAL/REDUCE 等代码执行操作码。
 
@@ -11,7 +11,7 @@ K0276 · 受限数据子集 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_pickle;`：
 
 ```sh
-k add kense-labs/k-codec-pickle --version "^0.1.0"
+k add kense-labs/k-codec-pickle --version "^0.1.1"
 k lock
 k audit
 ```

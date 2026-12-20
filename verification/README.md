@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `0651a161e01b5385e15f15b0115474b1033ff66e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `cb15435b2ff9e7502dabbfe16d415e97ab1ee7d2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为受限安全 Python Pickle 协议 2..5 数据虚拟机，仅允许 PROTO/NONE/NEWTRUE/NEWFALSE/BININT1/SHORT_BINUNICODE/STOP，严格拒绝 GLOBAL/REDUCE 等代码执行操作码。
 - [独立判据及枚举](model.k) 生成 40 个观察值，期望为真的有 8 个，为假的有 32 个。
 - 输入边界为覆盖协议版本、安全标量操作码、危险 REDUCE/GLOBAL 操作码与缺失 STOP 字节共 32 组样本。
-- 契约文件 SHA-256 为 `7e725f2ded9fdf92ddacc51507cbfbafd5d008b010ba51be53acfea92544138f`。
+- 契约文件 SHA-256 为 `acb56888bf412fb4af701c6fb90132b18f92630736a63bb045068709c1067cd4`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if !core::is_supported_proto(buf[1]) {` 改为 `if !core::is_supported_proto(buf[1]) && false {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if !codec_pickle_core::is_supported_proto(buf[1]) {` 改为 `if !codec_pickle_core::is_supported_proto(buf[1]) && false {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

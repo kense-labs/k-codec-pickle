@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_pickle_core;
 
 import std;
 

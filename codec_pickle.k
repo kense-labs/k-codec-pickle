@@ -1,7 +1,7 @@
 namespace codec_pickle;
 
 import std;
-import .internal.core;
+import .internal.codec_pickle_core;
 
 // value_kind: 1=None 2=Bool 3=Int 4=Str
 struct PickleVal {
@@ -24,7 +24,7 @@ fn parse_data(buf: const u8[:], out: PickleVal&) -> i64 {
     if buf.len < 3 || buf[0] != 0x80 {
         return 1;
     }
-    if !core::is_supported_proto(buf[1]) {
+    if !codec_pickle_core::is_supported_proto(buf[1]) {
         return 1;
     }
     next.proto = buf[1] as i64;

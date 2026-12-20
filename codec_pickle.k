@@ -27,7 +27,7 @@ fn parse_data(buf: const u8[:], out: PickleVal&) -> i64 {
     if !codec_pickle_core::is_supported_proto(buf[1]) {
         return 1;
     }
-    next.proto = buf[1] as i64;
+    next.proto = buf[1];
     var p: i64 = 2;
     var stopped = false;
     while p < buf.len {
@@ -54,7 +54,7 @@ fn parse_data(buf: const u8[:], out: PickleVal&) -> i64 {
             // BININT1 'K'
             if p >= buf.len { return 4; }
             next.value_kind = 3;
-            next.int_val = buf[p] as i64;
+            next.int_val = buf[p];
             p += 1;
         } else if op == 0x8c {
             // SHORT_BINUNICODE

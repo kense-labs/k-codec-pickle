@@ -1,0 +1,8 @@
+{
+  "scope": "受限安全 Python Pickle 协议 2..5 数据虚拟机，仅允许 PROTO/NONE/NEWTRUE/NEWFALSE/BININT1/SHORT_BINUNICODE/STOP，严格拒绝 GLOBAL/REDUCE 等代码执行操作码。",
+  "domain": "覆盖协议版本、安全标量操作码、危险 REDUCE/GLOBAL 操作码与缺失 STOP 字节共 32 组样本。",
+  "mutant": [
+    "if op == 82 || op == 99 || op == 147 {",
+    "if op == 255 && false {"
+  ]
+}

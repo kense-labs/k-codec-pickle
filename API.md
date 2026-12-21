@@ -3,8 +3,13 @@
 建议导入名为 `codec_pickle`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_data(input, options) -> Result
-pickle_diagnostic(error) -> Diagnostic
+parse_data(buf: const u8[:], out: PickleVal&) -> i64
+is_unsafe_opcode(op: u8) -> bool
+encode_none(proto: i64, out: u8[>..]&) -> bool
+encode_bool(proto: i64, val: bool, out: u8[>..]&) -> bool
+encode_int(proto: i64, val: i64, out: u8[>..]&) -> bool
+encode_str(proto: i64, s: const u8[:], out: u8[>..]&) -> bool
+pickle_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

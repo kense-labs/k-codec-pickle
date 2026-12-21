@@ -31,5 +31,16 @@ fn main() {
     assert(codec_pickle::parse_data(unk_op, v2) == 4);
     assert(codec_pickle::pickle_diagnostic(3) == "missing_stop_opcode");
     assert(codec_pickle::pickle_diagnostic(4) == "truncated_or_unknown_opcode");
+
+    // New APIs: is_unsafe_opcode, encode_none, encode_bool, encode_int (1 & 2 byte), encode_str
+    assert(codec_pickle::is_unsafe_opcode(82) && !codec_pickle::is_unsafe_opcode(75));
+    var b1: u8[>..] = [];
+    assert(codec_pickle::encode_none(4, b1) && codec_pickle::parse_data(b1[..], v2) == 0 && v2.value_kind == 1);
+    var b2: u8[>..] = [];
+    assert(codec_pickle::encode_bool(4, true, b2) && codec_pickle::parse_data(b2[..], v2) == 0 && v2.value_kind == 2 && v2.int_val == 1);
+    var b3: u8[>..] = [];
+    assert(codec_pickle::encode_int(4, 1000, b3) && codec_pickle::parse_data(b3[..], v2) == 0 && v2.value_kind == 3 && v2.int_val == 1000);
+    var b4: u8[>..] = [];
+    assert(codec_pickle::encode_str(4, "kense", b4) && codec_pickle::parse_data(b4[..], v2) == 0 && v2.value_kind == 4 && v2.str_val[..] == "kense");
     print("E2E OK");
 }

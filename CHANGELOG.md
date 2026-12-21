@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-pickle` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `is_unsafe_opcode`, `encode_none`, `encode_bool`, `encode_int`, `encode_str`, and `BININT2` decoding support.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

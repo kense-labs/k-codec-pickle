@@ -11,7 +11,7 @@ struct PickleVal {
     str_val:    u8[..63] = "",
 }
 
-fn pickle_diagnostic(rc: i64) -> const u8[:] {
+inline fn pickle_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_protocol"; }
     if rc == 2 { return "unsafe_opcode_blocked"; }
@@ -63,7 +63,7 @@ fn parse_data(buf: const u8[:], out: PickleVal&) -> i64 {
             p += 1;
             if n > 63 || p + n > buf.len { return 4; }
             next.value_kind = 4;
-            next.str_val = buf[p..p + n];
+            next.str_val = codec_pickle_core::_k_sub(buf[..], p, p + n);
             p += n;
         } else {
             return 4;

@@ -4,5 +4,12 @@
   "mutant": [
     "if !codec_pickle_core::is_supported_proto(buf[1]) {",
     "if !codec_pickle_core::is_supported_proto(buf[1]) && false {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 41,
+    "prefix": 40,
+    "previousFull": 40,
+    "previousSource": "36fa917edcdaa95da8ab30e6d14520bd36191401",
+    "preservedRowsSha256": "b233fc7eba6bfdc346fed93bb46269ee2c79d3e23ae6e316abc0a3c8f36d6bff"
+  }
 }

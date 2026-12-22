@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `36fa917edcdaa95da8ab30e6d14520bd36191401`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `81b868c710513d0f6f84a9f821f7fed2161d56a8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为受限安全 Python Pickle 协议 2..5 数据虚拟机，仅允许 PROTO/NONE/NEWTRUE/NEWFALSE/BININT1/SHORT_BINUNICODE/STOP，严格拒绝 GLOBAL/REDUCE 等代码执行操作码。
-- [独立判据及枚举](model.k) 生成 40 个观察值，期望为真的有 8 个，为假的有 32 个。
+- [独立判据及枚举](model.k) 生成 41 个观察值，期望为真的有 9 个，为假的有 32 个。
 - 输入边界为覆盖协议版本、安全标量操作码、危险 REDUCE/GLOBAL 操作码与缺失 STOP 字节共 32 组样本。
-- 契约文件 SHA-256 为 `acb56888bf412fb4af701c6fb90132b18f92630736a63bb045068709c1067cd4`。
+- 契约文件 SHA-256 为 `8efbb3703f124a9270023ceb5c6d952b4de7588322349b26037424317d9b4d08`。
 
 ## 结果
 
 ```text
-states: 79 generated, 40 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=39 Evaluate=39
-VERDICT: PASS
 states: 81 generated, 41 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=40 Evaluate=40
+VERDICT: PASS
+states: 83 generated, 42 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=41 Evaluate=41
 VERDICT: PASS
 ```
 
